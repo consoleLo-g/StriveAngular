@@ -1,0 +1,156 @@
+<div class="app-layout">
+
+    <!-- Mobile Overlay -->
+    <div class="sidebar-overlay" [class.visible]="isSidebarOpen" (click)="closeSidebar()">
+    </div>
+
+    <!-- Sidebar -->
+
+    <!-- Sidebar -->
+    <aside class="sidebar" [class.open]="isSidebarOpen">
+
+        <!-- Brand -->
+        <div class="sidebar-header">
+            <div class="brand-icon">S</div>
+
+            <div class="brand-details">
+                <h2>Strive</h2>
+                <span>THE PROJECT MANAGER</span>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar-menu">
+
+            <div class="menu-section">
+
+                <span class="section-title">WORKSPACE</span>
+
+                <div class="menu-item active" title="Overview" (click)="closeSidebar()">
+                    <span class="menu-icon">▦</span>
+                    <span class="menu-label">Overview</span>
+                </div>
+
+                <div class="menu-item" title="Projects" (click)="closeSidebar()">
+                    <span class="menu-icon">◫</span>
+                    <span class="menu-label">Projects</span>
+                </div>
+
+                <div class="menu-item" title="My Tasks" (click)="closeSidebar()">
+                    <span class="menu-icon">☑</span>
+                    <span class="menu-label">My Tasks</span>
+                </div>
+
+                <div class="menu-item" title="Calendar" (click)="closeSidebar()">
+                    <span class="menu-icon">▤</span>
+                    <span class="menu-label">Calendar</span>
+                </div>
+
+            </div>
+
+            <div class="menu-section">
+
+                <span class="section-title">MANAGEMENT</span>
+
+                <div class="menu-item" title="Team Members" (click)="closeSidebar()">
+                    <span class="menu-icon">♧</span>
+                    <span class="menu-label">Team Members</span>
+                </div>
+
+                <div class="menu-item" title="Reports" (click)="closeSidebar()">
+                    <span class="menu-icon">▥</span>
+                    <span class="menu-label">Reports</span>
+                </div>
+
+            </div>
+
+            <div class="menu-section">
+
+                <span class="section-title">PREFERENCES</span>
+
+                <div class="menu-item" title="Settings" (click)="closeSidebar()">
+                    <span class="menu-icon">⚙</span>
+                    <span class="menu-label">Settings</span>
+                </div>
+
+            </div>
+
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+
+            <div class="profile-avatar">A</div>
+
+            <div class="profile-details">
+                <strong>Admin User</strong>
+                <span>Administrator</span>
+            </div>
+
+            <span class="profile-menu">⋮</span>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-container">
+
+        <!-- Header -->
+        <header class="top-header">
+
+            <div class="header-left">
+
+                <button class="menu-toggle" type="button" (click)="toggleSidebar()" aria-label="Toggle navigation"
+                    [attr.aria-expanded]="isSidebarOpen">
+                    ☰
+                </button>
+
+                <div class="breadcrumb">
+                    <span>Workspace</span>
+                    <span class="breadcrumb-separator">/</span>
+                    <strong>Overview</strong>
+                </div>
+
+            </div>
+
+            <div class="header-right">
+
+                <button class="header-icon" aria-label="Notifications">
+                    ♧
+                </button>
+
+                <div class="header-divider"></div>
+
+                <div class="header-user">
+                    <div class="header-avatar">A</div>
+
+                    <div class="header-user-details">
+                        <strong>Admin User</strong>
+                        <span>Administrator</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Page Content -->
+        <section class="content-area">
+
+            <div class="welcome-section">
+                <div>
+                    <span class="welcome-label">YOUR WORKSPACE</span>
+                    <h1>Welcome to Strive</h1>
+                    <p>Plan better. Work smarter. Achieve more.</p>
+                </div>
+            </div>
+
+            <!-- Future routed content will go here -->
+
+        </section>
+
+    </main>
+
+</div>

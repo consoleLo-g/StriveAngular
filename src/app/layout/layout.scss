@@ -1,0 +1,735 @@
+/* ========================================
+   GLOBAL
+======================================== */
+
+:host {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.app-layout {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f6f8fc;
+    color: #17243a;
+}
+
+
+/* ========================================
+   SIDEBAR
+======================================== */
+
+.sidebar {
+    width: 76px;
+    min-width: 76px;
+    flex: 0 0 76px;
+
+    height: 100%;
+    background: #17243a;
+    color: #ffffff;
+
+    display: flex;
+    flex-direction: column;
+
+    z-index: 1001;
+    overflow: hidden;
+
+    transition:
+        width 0.25s ease,
+        min-width 0.25s ease,
+        flex-basis 0.25s ease;
+}
+
+
+/* DESKTOP HOVER EXPANSION */
+
+@media screen and (min-width: 1025px) {
+
+    .sidebar:hover,
+    .sidebar:focus-within {
+        width: 260px;
+        min-width: 260px;
+        flex-basis: 260px;
+    }
+
+}
+
+
+/* ========================================
+   BRAND
+======================================== */
+
+.sidebar-header {
+    height: 85px;
+    min-height: 85px;
+
+    padding: 0 17px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    border-bottom: 1px solid #2c3a50;
+
+    white-space: nowrap;
+}
+
+.brand-icon {
+    width: 42px;
+    min-width: 42px;
+    height: 42px;
+
+    border-radius: 11px;
+    background: #4f7cff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 25px;
+    font-weight: 800;
+    color: white;
+}
+
+.brand-details {
+    opacity: 0;
+    visibility: hidden;
+    white-space: nowrap;
+
+    transition: opacity 0.15s ease;
+}
+
+.brand-details h2 {
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.brand-details span {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #94a3b8;
+    margin-top: 3px;
+}
+
+
+/* SHOW BRAND DETAILS */
+
+@media screen and (min-width: 1025px) {
+
+    .sidebar:hover .brand-details,
+    .sidebar:focus-within .brand-details {
+        opacity: 1;
+        visibility: visible;
+        transition-delay: 0.12s;
+    }
+
+}
+
+
+/* ========================================
+   NAVIGATION
+======================================== */
+
+.sidebar-menu {
+    flex: 1;
+
+    padding: 25px 10px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    /* Firefox scrollbar */
+
+    scrollbar-width: thin;
+    scrollbar-color: #34445c transparent;
+
+    scroll-behavior: smooth;
+}
+
+
+/* Chrome, Edge, Safari scrollbar */
+
+.sidebar-menu::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sidebar-menu::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb {
+    background: #34445c;
+    border-radius: 10px;
+    transition: background 0.2s ease;
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb:hover {
+    background: #6d96ff;
+}
+
+.sidebar-menu::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+
+/* MENU SECTIONS */
+
+.menu-section {
+    margin-bottom: 30px;
+}
+
+.section-title {
+    display: block;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+
+    color: #8492a8;
+
+    padding: 0 12px;
+    margin-bottom: 12px;
+
+    white-space: nowrap;
+
+    opacity: 0;
+    visibility: hidden;
+}
+
+
+/* SHOW SECTION HEADINGS */
+
+@media screen and (min-width: 1025px) {
+
+    .sidebar:hover .section-title,
+    .sidebar:focus-within .section-title {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 0.15s ease 0.12s;
+    }
+
+}
+
+
+/* MENU ITEMS */
+
+.menu-item {
+    width: 100%;
+    height: 49px;
+
+    padding: 0 13px;
+    margin-bottom: 5px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 13px;
+
+    border-radius: 7px;
+
+    color: #c2ccda;
+    font-size: 14px;
+
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+
+/* MENU ICONS */
+
+.menu-icon {
+    width: 20px;
+    min-width: 20px;
+    height: 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 18px;
+}
+
+
+/* MENU LABELS */
+
+.menu-label {
+    opacity: 0;
+    visibility: hidden;
+    white-space: nowrap;
+
+    transition: opacity 0.15s ease;
+}
+
+
+/* SHOW MENU LABELS */
+
+@media screen and (min-width: 1025px) {
+
+    .sidebar:hover .menu-label,
+    .sidebar:focus-within .menu-label {
+        opacity: 1;
+        visibility: visible;
+        transition-delay: 0.12s;
+    }
+
+}
+
+
+/* MENU HOVER */
+
+.menu-item:hover {
+    background: #26364e;
+    color: white;
+}
+
+.menu-item.active {
+    background: #344c70;
+    color: white;
+
+    font-weight: 600;
+
+    box-shadow: inset 3px 0 0 #6d96ff;
+}
+
+
+/* ========================================
+   SIDEBAR FOOTER
+======================================== */
+
+.sidebar-footer {
+    height: 78px;
+    min-height: 78px;
+
+    padding: 12px 19px;
+
+    border-top: 1px solid #2c3a50;
+
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    white-space: nowrap;
+}
+
+
+/* AVATARS */
+
+.profile-avatar,
+.header-avatar {
+    width: 38px;
+    min-width: 38px;
+    height: 38px;
+
+    border-radius: 50%;
+    background: #4f7cff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    font-weight: 700;
+
+    flex-shrink: 0;
+}
+
+
+/* PROFILE DETAILS */
+
+.profile-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    min-width: 0;
+
+    opacity: 0;
+    visibility: hidden;
+}
+
+.profile-details strong {
+    font-size: 13px;
+}
+
+.profile-details span {
+    font-size: 11px;
+    color: #94a3b8;
+}
+
+.profile-menu {
+    margin-left: auto;
+
+    color: #94a3b8;
+    font-size: 20px;
+
+    opacity: 0;
+    visibility: hidden;
+}
+
+
+/* SHOW FOOTER DETAILS */
+
+@media screen and (min-width: 1025px) {
+
+    .sidebar:hover .profile-details,
+    .sidebar:focus-within .profile-details,
+    .sidebar:hover .profile-menu,
+    .sidebar:focus-within .profile-menu {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 0.15s ease 0.12s;
+    }
+
+}
+
+
+/* ========================================
+   MAIN CONTAINER
+======================================== */
+
+.main-container {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
+
+.top-header {
+    height: 70px;
+    min-height: 70px;
+
+    background: #ffffff;
+    border-bottom: 1px solid #e8edf3;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 28px;
+}
+
+.header-left,
+.header-right {
+    display: flex;
+    align-items: center;
+}
+
+.header-left {
+    gap: 15px;
+}
+
+
+/* BREADCRUMB */
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 13px;
+}
+
+.breadcrumb span:first-child {
+    color: #8492a8;
+}
+
+.breadcrumb-separator {
+    color: #cbd5e1;
+}
+
+.breadcrumb strong {
+    color: #17243a;
+    font-weight: 600;
+}
+
+
+/* HEADER RIGHT */
+
+.header-right {
+    gap: 18px;
+}
+
+.header-icon {
+    border: none;
+    background: transparent;
+
+    font-size: 21px;
+    color: #64748b;
+
+    cursor: pointer;
+}
+
+.header-divider {
+    height: 30px;
+    width: 1px;
+    background: #e2e8f0;
+}
+
+
+/* HEADER USER */
+
+.header-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-user-details {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.header-user-details strong {
+    font-size: 12px;
+}
+
+.header-user-details span {
+    font-size: 11px;
+    color: #8492a8;
+}
+
+
+/* ========================================
+   PAGE CONTENT
+======================================== */
+
+.content-area {
+    flex: 1;
+    min-height: 0;
+
+    padding: 30px;
+
+    overflow-y: auto;
+}
+
+.welcome-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.welcome-label {
+    color: #4f7cff;
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.welcome-section h1 {
+    font-size: 26px;
+    font-weight: 700;
+
+    color: #17243a;
+
+    margin: 9px 0;
+}
+
+.welcome-section p {
+    font-size: 14px;
+    color: #8492a8;
+}
+
+
+/* ========================================
+   MOBILE MENU
+======================================== */
+
+.menu-toggle {
+    display: none;
+
+    border: none;
+    background: transparent;
+
+    font-size: 24px;
+    color: #17243a;
+
+    cursor: pointer;
+}
+
+.sidebar-overlay {
+    display: none;
+}
+
+
+/* ========================================
+   TABLET RESPONSIVENESS
+   769px - 1024px
+======================================== */
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+
+    .sidebar {
+        width: 230px;
+        min-width: 230px;
+        flex-basis: 230px;
+    }
+
+    /* Always show sidebar content */
+
+    .brand-details,
+    .section-title,
+    .menu-label,
+    .profile-details,
+    .profile-menu {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .content-area {
+        padding: 24px;
+    }
+
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+   768px and below
+======================================== */
+
+@media screen and (max-width: 768px) {
+
+    .sidebar {
+        position: fixed;
+
+        top: 0;
+        left: 0;
+
+        width: 260px;
+        min-width: 260px;
+        flex-basis: 260px;
+
+        height: 100%;
+
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+
+        z-index: 1001;
+    }
+
+    /* OPEN SIDEBAR */
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+
+    /* SHOW ALL SIDEBAR CONTENT */
+
+    .brand-details,
+    .section-title,
+    .menu-label,
+    .profile-details,
+    .profile-menu {
+        opacity: 1;
+        visibility: visible;
+    }
+
+
+    /* MOBILE OVERLAY */
+
+    .sidebar-overlay {
+        display: block;
+
+        position: fixed;
+        inset: 0;
+
+        background: rgba(15, 23, 42, 0.5);
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition:
+            opacity 0.3s ease,
+            visibility 0.3s ease;
+
+        z-index: 1000;
+    }
+
+    .sidebar-overlay.visible {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+
+    /* HAMBURGER */
+
+    .menu-toggle {
+        display: block;
+    }
+
+
+    /* HEADER */
+
+    .top-header {
+        padding: 0 16px;
+    }
+
+
+    /* CONTENT */
+
+    .content-area {
+        padding: 20px;
+    }
+
+}
+
+
+/* ========================================
+   SMALL MOBILE
+   480px and below
+======================================== */
+
+@media screen and (max-width: 480px) {
+
+    .top-header {
+        height: 60px;
+        min-height: 60px;
+
+        padding: 0 12px;
+    }
+
+    .header-user-details,
+    .header-divider {
+        display: none;
+    }
+
+    .header-right {
+        gap: 12px;
+    }
+
+    .welcome-section h1 {
+        font-size: 22px;
+    }
+
+    .content-area {
+        padding: 18px 14px;
+    }
+
+}
