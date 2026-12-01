@@ -243,36 +243,29 @@
 @media (max-width: 768px) {
     .auth-container {
         flex-direction: column;
-        overflow: auto;
+        height: 100vh;
+        height: 100dvh;
+        overflow-y: auto;
     }
 
+    /* Hide the branding panel and picture on mobile */
     .brand-panel {
-        width: 100%;
-        padding: 22px;
+        display: none;
     }
 
-    .brand-content {
-        margin: 40px 0 10px;
-    }
-
-    .brand-content h1 {
-        font-size: 22px;
-    }
-
-    .artwork {
-        height: 190px;
-    }
-
-    .brand-caption {
-        margin-bottom: 5px;
-    }
-
+    /* Form takes the full screen */
     .form-panel {
+        flex: 1;
         width: 100%;
         padding: 35px 24px;
     }
 
     .auth-form {
         max-width: 480px;
+    }
+
+    /* 16px stops iPhones from zooming in when typing */
+    .form-group input {
+        font-size: 16px;
     }
 }
